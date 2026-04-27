@@ -137,6 +137,7 @@ export default function ProductCreate() {
                         maxLength={100}
                     />
                 </div>
+                
                 <div className="mb-3">
                     <label className="form-label" htmlFor="discountStart">
                         Discount Start

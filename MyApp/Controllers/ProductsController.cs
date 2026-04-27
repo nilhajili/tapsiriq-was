@@ -29,6 +29,12 @@ public class ProductsController : ControllerBase
                                      .ToListAsync();
         return Ok(products);
     }
+    [HttpPost("update-discounts")]
+            public async Task<IActionResult> UpdateDiscounts([FromServices] DiscountService discountService)
+            {
+                await discountService.UpdateDiscountsAsync();
+                return Ok("Discounts updated");
+            }
 
 
     [HttpGet("{id}")]

@@ -103,9 +103,22 @@ export default function ProductsList(){
                                         <p className="text-muted small mb-2">
                                             {p.category || "-"}
                                         </p>
-                                        <p className="fw-semibold text-primary  mb-3">
-                                            ${Number(p.price).toFixed(2)}
-                                        </p>
+                                        <p className="fw-semibold mb-3">
+                                                {p.isDiscountActive ? (
+                                                    <div>
+                                                        <span style={{ textDecoration: "line-through", color: "gray" }}>
+                                                            ${Number(p.price).toFixed(2)}
+                                                        </span>
+                                                        <span style={{ color: "red", marginLeft: "10px" }}>
+                                                            ${(Number(p.price) * 0.7).toFixed(2)}
+                                                        </span>
+                                                    </div>
+                                                ) : (
+                                                    <span className="text-primary">
+                                                        ${Number(p.price).toFixed(2)}
+                                                    </span>
+                                                )}
+                                            </p>
                                         <p className="text-muted mb-2">
                                             <strong>Discount: </strong>{" "}
                                             {p.isDiscountActive ? (
